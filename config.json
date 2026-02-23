@@ -1,0 +1,195 @@
+{
+  "business_info": {
+    "name": "BookFlow",
+    "domain": "bookflow.co", 
+    "email": "hello@bookflow.co",
+    "phone": "+1-555-BOOKFLOW",
+    "founded": "2024-01-01",
+    "services": [
+      "Complete booking automation for service businesses",
+      "Custom integrations between booking, CRM, and payment systems",
+      "Conversion optimization consulting",
+      "Automated follow-up and nurture sequences"
+    ],
+    "pricing": {
+      "starter": {
+        "setup": 3500,
+        "monthly": 350,
+        "features": ["Basic booking automation", "Contract generation", "Payment processing", "Email sequences"]
+      },
+      "professional": {
+        "setup": 6500,
+        "monthly": 650,
+        "features": ["Complete automation suite", "Custom integrations", "Advanced analytics", "Priority support"]
+      },
+      "enterprise": {
+        "setup": "custom",
+        "monthly": "custom",
+        "features": ["Unlimited automations", "Custom development", "White-label options", "Dedicated success manager"]
+      }
+    }
+  },
+  "prospects": {
+    "high_priority": [
+      {
+        "id": "HP001",
+        "name": "Sarah Chen",
+        "company": "Growth Marketing Pro",
+        "email": "sarah@growthmarketingpro.com",
+        "linkedin": "https://linkedin.com/in/sarahchen-marketing",
+        "business_type": "Marketing Consultant",
+        "estimated_revenue": "750000",
+        "pain_points": [
+          "Complex sales process with multiple touchpoints",
+          "High-value leads ($5K-15K projects) dropping off during scheduling",
+          "Manual proposal generation taking 3+ hours per prospect"
+        ],
+        "roi_potential": {
+          "current_conversion": "32%",
+          "projected_conversion": "74%",
+          "additional_annual_revenue": 127000,
+          "roi_percentage": 691
+        },
+        "status": "research_complete",
+        "next_action": "initial_outreach",
+        "notes": "Posted on LinkedIn about losing qualified leads to 'tire kickers' - perfect pain point match"
+      },
+      {
+        "id": "HP002", 
+        "name": "Michael Rodriguez",
+        "company": "Executive Success Coaching",
+        "email": "mike@executivesuccesscoaching.com",
+        "linkedin": "https://linkedin.com/in/michael-rodriguez-coach",
+        "business_type": "Business Coach",
+        "estimated_revenue": "420000",
+        "pain_points": [
+          "Converting only 28% of discovery calls to paying clients",
+          "$3K coaching packages with manual contract process",
+          "Spending 15+ hours weekly on admin tasks"
+        ],
+        "roi_potential": {
+          "current_conversion": "28%", 
+          "projected_conversion": "81%",
+          "additional_annual_revenue": 168000,
+          "roi_percentage": 734
+        },
+        "status": "research_complete",
+        "next_action": "initial_outreach",
+        "notes": "Has 2,300 LinkedIn followers, regular content about business growth - established coach"
+      },
+      {
+        "id": "HP003",
+        "name": "Jennifer Park", 
+        "company": "Park Legal Associates",
+        "email": "jpark@parklegalassociates.com",
+        "linkedin": "https://linkedin.com/in/jennifer-park-attorney",
+        "business_type": "Legal Services",
+        "estimated_revenue": "1200000",
+        "pain_points": [
+          "Professional clients expect premium booking experience",
+          "Manual intake process doesn't match service quality",
+          "Missing potential clients during busy court periods"
+        ],
+        "roi_potential": {
+          "current_conversion": "45%",
+          "projected_conversion": "78%", 
+          "additional_annual_revenue": 156000,
+          "roi_percentage": 447
+        },
+        "status": "research_complete",
+        "next_action": "initial_outreach",
+        "notes": "Boutique firm specializing in business law - premium positioning perfect for BookFlow"
+      }
+    ],
+    "medium_priority": [
+      {
+        "id": "MP001",
+        "name": "David Kim",
+        "company": "Digital Growth Agency",
+        "email": "david@digitalgrowthagency.com", 
+        "business_type": "Digital Agency",
+        "estimated_revenue": "850000",
+        "pain_points": ["Client onboarding friction", "Project scoping inefficiencies"],
+        "roi_potential": {
+          "additional_annual_revenue": 98000,
+          "roi_percentage": 387
+        },
+        "status": "identified",
+        "next_action": "research_and_qualify"
+      },
+      {
+        "id": "MP002",
+        "name": "Amanda Foster",
+        "company": "Foster Business Advisory",
+        "email": "amanda@fosterbusinessadvisory.com",
+        "business_type": "Business Consultant", 
+        "estimated_revenue": "320000",
+        "pain_points": ["Long sales cycles", "Manual proposal processes"],
+        "roi_potential": {
+          "additional_annual_revenue": 67000,
+          "roi_percentage": 289
+        },
+        "status": "identified",
+        "next_action": "research_and_qualify"
+      }
+    ]
+  },
+  "outreach_templates": {
+    "linkedin_connection": "Hi {name}, I help {business_type}s convert 70% more website leads without changing their marketing strategy. Would love to connect and share insights from the industry!",
+    "linkedin_followup": "Thanks for connecting, {name}! Quick question about {company}'s client acquisition: What percentage of people who inquire about your services actually become paying clients? Most {business_type}s convert around 30-35% - we help get that to 80%+. Worth a brief conversation?",
+    "email_initial": "Subject: Losing ${lost_revenue} annually to booking friction?\n\nHi {name},\n\nQuick question about {company}'s lead conversion: When high-value prospects find you online, what's their journey from 'I'm interested' to 'Here's my payment'?\n\nMost {business_type}s lose 60% of qualified leads in manual booking processes. We automate the entire flow so prospects go from inquiry to signed contract + payment in under 5 minutes.\n\nRecent client went from {current_conversion}% to {projected_conversion}% conversion - ${additional_revenue} additional annual revenue.\n\nWant to see exactly how this would work for {company}?\n\nBest,\n[Your Name]"
+  },
+  "automation_workflows": {
+    "lead_qualification": {
+      "trigger": "new_prospect_added",
+      "steps": [
+        "calculate_roi_potential",
+        "assign_priority_score", 
+        "research_pain_points",
+        "customize_outreach_message",
+        "schedule_initial_contact"
+      ]
+    },
+    "outreach_sequence": {
+      "day_0": "linkedin_connection_request",
+      "day_2": "linkedin_followup_message", 
+      "day_7": "email_initial_outreach",
+      "day_14": "phone_call_attempt",
+      "day_21": "final_email_followup"
+    },
+    "demo_booking": {
+      "trigger": "prospect_responds_interested",
+      "actions": [
+        "send_calendar_link",
+        "send_demo_prep_materials",
+        "calculate_custom_roi_projection",
+        "prepare_personalized_presentation"
+      ]
+    }
+  },
+  "revenue_tracking": {
+    "target_metrics": {
+      "month_1": {
+        "prospects_contacted": 400,
+        "discovery_calls": 25,
+        "demos_completed": 8,
+        "clients_closed": 2,
+        "revenue": 7000
+      },
+      "month_3": {
+        "prospects_contacted": 1200, 
+        "discovery_calls": 80,
+        "demos_completed": 25,
+        "clients_closed": 8,
+        "revenue": 28000
+      },
+      "month_6": {
+        "prospects_contacted": 2400,
+        "discovery_calls": 150,
+        "demos_completed": 45,
+        "clients_closed": 20,
+        "revenue": 70000
+      }
+    }
+  }
+}

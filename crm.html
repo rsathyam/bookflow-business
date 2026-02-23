@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookFlow CRM - Prospect Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+        }
+        
+        .filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .prospects-table {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tr:hover {
+            background: #f8f9ff;
+        }
+        
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .status-new {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-contacted {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status-responded {
+            background: #e8f5e8;
+            color: #388e3c;
+        }
+        
+        .status-meeting {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .status-proposal {
+            background: #e0f2f1;
+            color: #00695c;
+        }
+        
+        .status-closed {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .status-lost {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .priority {
+            font-weight: bold;
+        }
+        
+        .priority-high {
+            color: #d32f2f;
+        }
+        
+        .priority-medium {
+            color: #f57c00;
+        }
+        
+        .priority-low {
+            color: #388e3c;
+        }
+        
+        .actions-cell {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 0.85em;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .add-prospect-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        
+        .roi-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .roi-metric {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .roi-value {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .prospects-table {
+                overflow-x: auto;
+            }
+            
+            table {
+                min-width: 800px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📊 BookFlow CRM</h1>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="totalProspects">0</div>
+                    <div class="stat-label">Total Prospects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="responseRate">0%</div>
+                    <div class="stat-label">Response Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="closedDeals">0</div>
+                    <div class="stat-label">Closed Deals</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="actions">
+            <button class="btn btn-primary" onclick="toggleAddForm()">+ Add Prospect</button>
+            <button class="btn btn-success" onclick="exportData()">📊 Export Data</button>
+            <button class="btn btn-warning" onclick="importData()">📥 Import Prospects</button>
+            <a href="mailto:?subject=BookFlow%20Outreach&body=Hi%20[NAME],%0D%0A%0D%0AQuick%20question%20about%20[COMPANY]..." class="btn btn-primary">📧 Email Templates</a>
+        </div>
+        
+        <!-- Add Prospect Form -->
+        <div class="add-prospect-form" id="addProspectForm">
+            <h3>Add New Prospect</h3>
+            <form id="prospectForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="businessType">Business Type</label>
+                        <select id="businessType" required>
+                            <option value="">Select type</option>
+                            <option value="coach">Business Coach</option>
+                            <option value="consultant">Marketing Consultant</option>
+                            <option value="agency">Digital Agency</option>
+                            <option value="legal">Legal Services</option>
+                            <option value="accounting">Accounting</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="revenue">Annual Revenue</label>
+                        <select id="revenue" required>
+                            <option value="">Select range</option>
+                            <option value="under-200k">Under $200K</option>
+                            <option value="200k-500k">$200K - $500K</option>
+                            <option value="500k-1m">$500K - $1M</option>
+                            <option value="1m-2m">$1M - $2M</option>
+                            <option value="over-2m">Over $2M</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthlyLeads">Monthly Website Leads</label>
+                        <input type="number" id="monthlyLeads" min="1" placeholder="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" placeholder="Pain points, opportunities, specific challenges..."></textarea>
+                </div>
+                
+                <div class="roi-display" id="roiDisplay" style="display: none;">
+                    <h4>Estimated ROI Potential:</h4>
+                    <div id="roiMetrics"></div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Add Prospect</button>
+                    <button type="button" class="btn" onclick="toggleAddForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label for="statusFilter">Status:</label>
+                <select id="statusFilter" onchange="filterProspects()">
+                    <option value="">All Statuses</option>
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="responded">Responded</option>
+                    <option value="meeting">Meeting Booked</option>
+                    <option value="proposal">Proposal Sent</option>
+                    <option value="closed">Closed Won</option>
+                    <option value="lost">Closed Lost</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="businessFilter">Business Type:</label>
+                <select id="businessFilter" onchange="filterProspects()">
+                    <option value="">All Types</option>
+                    <option value="coach">Business Coach</option>
+                    <option value="consultant">Marketing Consultant</option>
+                    <option value="agency">Digital Agency</option>
+                    <option value="legal">Legal Services</option>
+                    <option value="accounting">Accounting</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="priorityFilter">Priority:</label>
+                <select id="priorityFilter" onchange="filterProspects()">
+                    <option value="">All Priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Prospects Table -->
+        <div class="prospects-table">
+            <table id="prospectsTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Business Type</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Potential ROI</th>
+                        <th>Last Contact</th>
+                        <th>Next Action</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="prospectsBody">
+                    <!-- Prospects will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let prospects = JSON.parse(localStorage.getItem('bookflow-prospects')) || [];
+        
+        // ROI calculation function
+        function calculateROI(businessType, revenueRange, monthlyLeads = 25) {
+            const businessData = {
+                'coach': { baseConversion: 30, improvement: 2.5, avgProjectValue: 2500 },
+                'consultant': { baseConversion: 35, improvement: 2.1, avgProjectValue: 5000 },
+                'agency': { baseConversion: 40, improvement: 2.0, avgProjectValue: 3500 },
+                'legal': { baseConversion: 45, improvement: 1.8, avgProjectValue: 4000 },
+                'accounting': { baseConversion: 42, improvement: 1.9, avgProjectValue: 3000 },
+                'other': { baseConversion: 35, improvement: 2.2, avgProjectValue: 3000 }
+            };
+            
+            const revenueMapping = {
+                'under-200k': 150000,
+                '200k-500k': 350000,
+                '500k-1m': 750000,
+                '1m-2m': 1500000,
+                'over-2m': 2500000
+            };
+            
+            const data = businessData[businessType] || businessData['other'];
+            const annualRevenue = revenueMapping[revenueRange] || 350000;
+            
+            const currentConversion = data.baseConversion;
+            const newConversion = Math.min(85, currentConversion * data.improvement);
+            
+            const currentClients = monthlyLeads * (currentConversion / 100) * 12;
+            const newClients = monthlyLeads * (newConversion / 100) * 12;
+            const additionalClients = newClients - currentClients;
+            
+            const additionalRevenue = additionalClients * data.avgProjectValue;
+            const bookflowInvestment = 6500 + (650 * 12);
+            const roiPercentage = Math.round(((additionalRevenue - bookflowInvestment) / bookflowInvestment) * 100);
+            
+            let priority = 'low';
+            if (roiPercentage > 500 && additionalRevenue > 50000) {
+                priority = 'high';
+            } else if (roiPercentage > 300) {
+                priority = 'medium';
+            }
+            
+            return {
+                currentConversion,
+                newConversion: Math.round(newConversion),
+                additionalRevenue: Math.round(additionalRevenue),
+                roiPercentage,
+                priority
+            };
+        }
+        
+        // Update ROI display when form changes
+        function updateROIDisplay() {
+            const businessType = document.getElementById('businessType').value;
+            const revenue = document.getElementById('revenue').value;
+            const leads = parseInt(document.getElementById('monthlyLeads').value) || 25;
+            
+            if (businessType && revenue) {
+                const roi = calculateROI(businessType, revenue, leads);
+                const roiDisplay = document.getElementById('roiDisplay');
+                const roiMetrics = document.getElementById('roiMetrics');
+                
+                roiMetrics.innerHTML = `
+                    <div class="roi-metric">
+                        <span>Current Rate: </span>
+                        <span class="roi-value">${roi.currentConversion}%</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span>BookFlow Rate: </span>
+                        <span class="roi-value">${roi.newConversion}%</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span>Additional Revenue: </span>
+                        <span class="roi-value">$${roi.additionalRevenue.toLocaleString()}</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span>ROI: </span>
+                        <span class="roi-value">${roi.roiPercentage}%</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span>Priority: </span>
+                        <span class="roi-value priority-${roi.priority}">${roi.priority.toUpperCase()}</span>
+                    </div>
+                `;
+                
+                roiDisplay.style.display = 'block';
+            } else {
+                document.getElementById('roiDisplay').style.display = 'none';
+            }
+        }
+        
+        // Add event listeners for ROI calculation
+        document.getElementById('businessType').addEventListener('change', updateROIDisplay);
+        document.getElementById('revenue').addEventListener('change', updateROIDisplay);
+        document.getElementById('monthlyLeads').addEventListener('input', updateROIDisplay);
+        
+        // Toggle add prospect form
+        function toggleAddForm() {
+            const form = document.getElementById('addProspectForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Add prospect form submission
+        document.getElementById('prospectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const prospect = {
+                id: Date.now(),
+                name: formData.get('name') || document.getElementById('name').value,
+                company: formData.get('company') || document.getElementById('company').value,
+                email: formData.get('email') || document.getElementById('email').value,
+                phone: formData.get('phone') || document.getElementById('phone').value,
+                businessType: formData.get('businessType') || document.getElementById('businessType').value,
+                revenue: formData.get('revenue') || document.getElementById('revenue').value,
+                monthlyLeads: parseInt(document.getElementById('monthlyLeads').value) || 25,
+                linkedin: formData.get('linkedin') || document.getElementById('linkedin').value,
+                notes: formData.get('notes') || document.getElementById('notes').value,
+                status: 'new',
+                dateAdded: new Date().toISOString().split('T')[0],
+                lastContact: null,
+                nextAction: 'Initial outreach'
+            };
+            
+            // Calculate ROI
+            const roi = calculateROI(prospect.businessType, prospect.revenue, prospect.monthlyLeads);
+            prospect.roi = roi;
+            prospect.priority = roi.priority;
+            
+            prospects.unshift(prospect);
+            saveProspects();
+            renderProspects();
+            updateStats();
+            
+            this.reset();
+            document.getElementById('roiDisplay').style.display = 'none';
+            toggleAddForm();
+        });
+        
+        // Save prospects to localStorage
+        function saveProspects() {
+            localStorage.setItem('bookflow-prospects', JSON.stringify(prospects));
+        }
+        
+        // Update prospect status
+        function updateStatus(id, newStatus) {
+            const prospect = prospects.find(p => p.id === id);
+            if (prospect) {
+                prospect.status = newStatus;
+                prospect.lastContact = new Date().toISOString().split('T')[0];
+                
+                // Update next action based on status
+                const nextActions = {
+                    'new': 'Initial outreach',
+                    'contacted': 'Follow up in 3 days',
+                    'responded': 'Schedule discovery call',
+                    'meeting': 'Send proposal',
+                    'proposal': 'Follow up on proposal',
+                    'closed': 'Onboarding process',
+                    'lost': 'Add to nurture sequence'
+                };
+                prospect.nextAction = nextActions[newStatus];
+                
+                saveProspects();
+                renderProspects();
+                updateStats();
+            }
+        }
+        
+        // Delete prospect
+        function deleteProspect(id) {
+            if (confirm('Are you sure you want to delete this prospect?')) {
+                prospects = prospects.filter(p => p.id !== id);
+                saveProspects();
+                renderProspects();
+                updateStats();
+            }
+        }
+        
+        // Filter prospects
+        function filterProspects() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const businessFilter = document.getElementById('businessFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            
+            const filtered = prospects.filter(prospect => {
+                return (!statusFilter || prospect.status === statusFilter) &&
+                       (!businessFilter || prospect.businessType === businessFilter) &&
+                       (!priorityFilter || prospect.priority === priorityFilter);
+            });
+            
+            renderProspects(filtered);
+        }
+        
+        // Render prospects table
+        function renderProspects(prospectsToRender = prospects) {
+            const tbody = document.getElementById('prospectsBody');
+            tbody.innerHTML = '';
+            
+            prospectsToRender.forEach(prospect => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${prospect.name}</strong><br><small>${prospect.email}</small></td>
+                    <td>${prospect.company}</td>
+                    <td>${prospect.businessType}</td>
+                    <td><span class="status status-${prospect.status}">${prospect.status}</span></td>
+                    <td><span class="priority priority-${prospect.priority}">${prospect.priority.toUpperCase()}</span></td>
+                    <td>$${prospect.roi ? prospect.roi.additionalRevenue.toLocaleString() : 'N/A'}<br><small>${prospect.roi ? prospect.roi.roiPercentage : 0}% ROI</small></td>
+                    <td>${prospect.lastContact || 'Never'}</td>
+                    <td>${prospect.nextAction}</td>
+                    <td class="actions-cell">
+                        <select class="btn-small" onchange="updateStatus(${prospect.id}, this.value)" value="${prospect.status}">
+                            <option value="new" ${prospect.status === 'new' ? 'selected' : ''}>New</option>
+                            <option value="contacted" ${prospect.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                            <option value="responded" ${prospect.status === 'responded' ? 'selected' : ''}>Responded</option>
+                            <option value="meeting" ${prospect.status === 'meeting' ? 'selected' : ''}>Meeting</option>
+                            <option value="proposal" ${prospect.status === 'proposal' ? 'selected' : ''}>Proposal</option>
+                            <option value="closed" ${prospect.status === 'closed' ? 'selected' : ''}>Closed</option>
+                            <option value="lost" ${prospect.status === 'lost' ? 'selected' : ''}>Lost</option>
+                        </select>
+                        <button class="btn-small btn-primary" onclick="window.open('${prospect.linkedin}', '_blank')" ${!prospect.linkedin ? 'disabled' : ''}>LI</button>
+                        <button class="btn-small" onclick="deleteProspect(${prospect.id})" style="background: #dc3545; color: white;">×</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Update stats
+        function updateStats() {
+            const total = prospects.length;
+            const responded = prospects.filter(p => ['responded', 'meeting', 'proposal', 'closed'].includes(p.status)).length;
+            const closed = prospects.filter(p => p.status === 'closed').length;
+            const responseRate = total > 0 ? Math.round((responded / total) * 100) : 0;
+            
+            document.getElementById('totalProspects').textContent = total;
+            document.getElementById('responseRate').textContent = responseRate + '%';
+            document.getElementById('closedDeals').textContent = closed;
+        }
+        
+        // Export data
+        function exportData() {
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Name,Company,Email,Phone,Business Type,Revenue,Status,Priority,ROI,Last Contact,Notes\n"
+                + prospects.map(p => 
+                    `"${p.name}","${p.company}","${p.email}","${p.phone || ''}","${p.businessType}","${p.revenue}","${p.status}","${p.priority}","${p.roi ? p.roi.additionalRevenue : ''}","${p.lastContact || ''}","${p.notes || ''}"`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "bookflow-prospects.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Import data (placeholder)
+        function importData() {
+            alert('Import feature coming soon! For now, add prospects manually or paste from spreadsheet.');
+        }
+        
+        // Initialize
+        renderProspects();
+        updateStats();
+        
+        // Add some sample data if empty
+        if (prospects.length === 0) {
+            const sampleProspects = [
+                {
+                    id: 1,
+                    name: "Sarah Johnson",
+                    company: "Growth Marketing Pro",
+                    email: "sarah@growthmarketingpro.com",
+                    phone: "(555) 123-4567",
+                    businessType: "consultant",
+                    revenue: "500k-1m",
+                    monthlyLeads: 30,
+                    linkedin: "https://linkedin.com/in/sarahjohnson",
+                    notes: "Runs $750K marketing consultancy, struggles with lead conversion",
+                    status: "new",
+                    dateAdded: "2024-01-15",
+                    lastContact: null,
+                    nextAction: "Initial outreach",
+                    roi: { additionalRevenue: 89250, roiPercentage: 387 },
+                    priority: "medium"
+                },
+                {
+                    id: 2,
+                    name: "Mike Chen",
+                    company: "Executive Success Coaching",
+                    email: "mike@executivesuccesscoaching.com",
+                    businessType: "coach",
+                    revenue: "200k-500k",
+                    monthlyLeads: 45,
+                    linkedin: "https://linkedin.com/in/mikechen",
+                    notes: "Business coach, $3K packages, mentioned booking friction in LinkedIn post",
+                    status: "contacted",
+                    dateAdded: "2024-01-14",
+                    lastContact: "2024-01-16",
+                    nextAction: "Follow up in 3 days",
+                    roi: { additionalRevenue: 168750, roiPercentage: 731 },
+                    priority: "high"
+                }
+            ];
+            
+            prospects = sampleProspects;
+            saveProspects();
+            renderProspects();
+            updateStats();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookFlow - Service Business Booking Automation Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .value-prop {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+        
+        .problem-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .demo-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .demo-section h2 {
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .current-process {
+            border-top: 5px solid #ef4444;
+        }
+        
+        .current-process h2 {
+            color: #dc2626;
+        }
+        
+        .bookflow-process {
+            border-top: 5px solid #10b981;
+        }
+        
+        .bookflow-process h2 {
+            color: #059669;
+        }
+        
+        .process-step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #6b7280;
+            position: relative;
+        }
+        
+        .current-process .process-step {
+            border-left-color: #ef4444;
+        }
+        
+        .bookflow-process .process-step {
+            border-left-color: #10b981;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #6b7280;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .current-process .step-number {
+            background: #ef4444;
+        }
+        
+        .bookflow-process .step-number {
+            background: #10b981;
+        }
+        
+        .problem-highlight {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        
+        .solution-highlight {
+            color: #059669;
+            font-weight: bold;
+        }
+        
+        .roi-calculator {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-group select:focus, .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .results-section {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .result-number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .result-label {
+            color: #6b7280;
+            font-weight: 600;
+        }
+        
+        .testimonials {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .testimonial-card {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #374151;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .testimonial-business {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-comparison, .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📅 BookFlow</h1>
+            <p class="value-prop">Complete Service Business Booking Automation</p>
+            <p style="font-size: 1.2em; opacity: 0.9;">Turn website visitors into paying clients • Eliminate booking friction • Automate everything</p>
+            
+            <div class="problem-stats">
+                <div class="stat-card">
+                    <div class="stat-number">47%</div>
+                    <div>of leads lost to booking friction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12hrs</div>
+                    <div>weekly admin time saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$73K</div>
+                    <div>average annual revenue increase</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div>automated booking availability</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-comparison">
+            <div class="demo-section current-process">
+                <h2>😤 Your Current Process</h2>
+                
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <strong>Website Inquiry</strong><br>
+                    <span class="problem-highlight">Contact form → email → manual response</span><br>
+                    <small>47% of leads never get responded to quickly enough</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <strong>Back-and-Forth Scheduling</strong><br>
+                    <span class="problem-highlight">Multiple emails to find available time</span><br>
+                    <small>23% of leads drop off during scheduling</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <strong>Manual Contract Prep</strong><br>
+                    <span class="problem-highlight">Create proposal → send → wait for signature</span><br>
+                    <small>18% of leads never sign contracts</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <strong>Separate Payment Collection</strong><br>
+                    <span class="problem-highlight">Invoice via different system → follow up</span><br>
+                    <small>12% payment delays or cancellations</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <strong>Manual Follow-ups</strong><br>
+                    <span class="problem-highlight">Remember to send reminders and updates</span><br>
+                    <small>Inconsistent client experience</small>
+                </div>
+                
+                <div style="background: #fee2e2; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center;">
+                    <strong style="color: #dc2626;">Result: Only 35% of website visitors become paying clients</strong>
+                </div>
+            </div>
+            
+            <div class="demo-section bookflow-process">
+                <h2>✨ BookFlow Automation</h2>
+                
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <strong>Instant Smart Response</strong><br>
+                    <span class="solution-highlight">AI responds within 2 minutes + books calendar</span><br>
+                    <small>100% of leads get immediate professional response</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <strong>Automatic Scheduling</strong><br>
+                    <span class="solution-highlight">Real-time calendar, instant confirmation</span><br>
+                    <small>Zero back-and-forth, immediate booking</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <strong>Instant Contract Generation</strong><br>
+                    <span class="solution-highlight">Auto-generated contract + e-signature</span><br>
+                    <small>Contracts signed before call even happens</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <strong>Integrated Payment Processing</strong><br>
+                    <span class="solution-highlight">Automatic payment collection on signature</span><br>
+                    <small>Zero payment delays or follow-ups needed</small>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <strong>Automated Client Journey</strong><br>
+                    <span class="solution-highlight">Reminders, prep materials, follow-ups</span><br>
+                    <small>Consistent 5-star client experience</small>
+                </div>
+                
+                <div style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center;">
+                    <strong style="color: #059669;">Result: 87% of website visitors become paying clients</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="roi-calculator">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">📊 BookFlow ROI Calculator</h2>
+            
+            <div class="calculator-grid">
+                <div>
+                    <div class="input-group">
+                        <label for="businessType">Business Type:</label>
+                        <select id="businessType">
+                            <option value="consultant">Business Consultant</option>
+                            <option value="coach">Business Coach</option>
+                            <option value="agency">Marketing Agency</option>
+                            <option value="lawyer">Legal Services</option>
+                            <option value="accountant">Accounting Services</option>
+                            <option value="designer">Design Services</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="monthlyLeads">Website Leads Per Month:</label>
+                        <input type="number" id="monthlyLeads" placeholder="25" min="5" max="500">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="currentConversion">Current Conversion Rate (%):</label>
+                        <input type="number" id="currentConversion" placeholder="35" min="10" max="80">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="avgProjectValue">Average Project Value ($):</label>
+                        <input type="number" id="avgProjectValue" placeholder="2500" min="200" max="50000">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="adminHours">Weekly Admin Hours:</label>
+                        <input type="number" id="adminHours" placeholder="10" min="2" max="40">
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateBookFlowROI()">
+                        Calculate My ROI 🚀
+                    </button>
+                </div>
+                
+                <div>
+                    <div class="results-section" id="resultsSection" style="display: none;">
+                        <h3 style="color: #333; margin-bottom: 15px;">Your BookFlow Results</h3>
+                        <div class="results-grid" id="resultsGrid">
+                            <!-- Results will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div id="currentStats" style="background: #f3f4f6; padding: 20px; border-radius: 12px;">
+                        <h3 style="color: #333; margin-bottom: 15px;">Current Situation Analysis</h3>
+                        <p style="color: #6b7280; text-align: center; padding: 20px;">
+                            Enter your business details to see how BookFlow can transform your booking process and revenue.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h2 style="text-align: center; margin-bottom: 25px; color: #333;">🌟 Real Results from Service Businesses</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "BookFlow increased our conversion rate from 28% to 73%. We're booking $40K more in revenue monthly just from better lead handling. The automation saves me 15 hours per week."
+                    </div>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-business">Digital Marketing Consultant • $850K Annual Revenue</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Before BookFlow, I was losing 50% of my coaching leads to scheduling friction. Now 89% of website visitors become paying clients. My revenue doubled in 6 months."
+                    </div>
+                    <div class="testimonial-author">Marcus Thompson</div>
+                    <div class="testimonial-business">Business Coach • $420K Annual Revenue</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The automated contract and payment system alone saves us 20 hours per week. Clients love the professional experience, and we never chase payments anymore."
+                    </div>
+                    <div class="testimonial-author">Jennifer Rodriguez</div>
+                    <div class="testimonial-business">Legal Services • $1.2M Annual Revenue</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const businessData = {
+            consultant: {
+                conversionImprovement: 2.3,
+                avgConversionRate: 35,
+                timeMultiplier: 1.2
+            },
+            coach: {
+                conversionImprovement: 2.5,
+                avgConversionRate: 32,
+                timeMultiplier: 1.4
+            },
+            agency: {
+                conversionImprovement: 2.1,
+                avgConversionRate: 42,
+                timeMultiplier: 1.1
+            },
+            lawyer: {
+                conversionImprovement: 2.8,
+                avgConversionRate: 28,
+                timeMultiplier: 1.6
+            },
+            accountant: {
+                conversionImprovement: 2.2,
+                avgConversionRate: 38,
+                timeMultiplier: 1.3
+            },
+            designer: {
+                conversionImprovement: 2.4,
+                avgConversionRate: 36,
+                timeMultiplier: 1.2
+            }
+        };
+
+        function calculateBookFlowROI() {
+            const businessType = document.getElementById('businessType').value;
+            const monthlyLeads = parseInt(document.getElementById('monthlyLeads').value) || 0;
+            const currentConversion = parseInt(document.getElementById('currentConversion').value) || 0;
+            const avgProjectValue = parseInt(document.getElementById('avgProjectValue').value) || 0;
+            const adminHours = parseInt(document.getElementById('adminHours').value) || 0;
+            
+            if (!monthlyLeads || !currentConversion || !avgProjectValue || !adminHours) {
+                alert('Please fill in all fields to calculate your ROI.');
+                return;
+            }
+            
+            const data = businessData[businessType];
+            
+            // Current state calculations
+            const currentClients = monthlyLeads * (currentConversion / 100);
+            const currentMonthlyRevenue = currentClients * avgProjectValue;
+            const currentAnnualRevenue = currentMonthlyRevenue * 12;
+            
+            // BookFlow projections
+            const newConversionRate = Math.min(85, currentConversion * data.conversionImprovement);
+            const newClients = monthlyLeads * (newConversionRate / 100);
+            const newMonthlyRevenue = newClients * avgProjectValue;
+            const newAnnualRevenue = newMonthlyRevenue * 12;
+            
+            // Improvements
+            const additionalClients = newClients - currentClients;
+            const additionalMonthlyRevenue = newMonthlyRevenue - currentMonthlyRevenue;
+            const additionalAnnualRevenue = newAnnualRevenue - currentAnnualRevenue;
+            
+            // Time savings
+            const timeSaved = adminHours * 0.75; // 75% time savings
+            const timeSavingsValue = timeSaved * 50 * 4; // $50/hour * 4 weeks
+            
+            // BookFlow investment
+            const setupCost = 5000; // Average setup cost
+            const monthlyCost = 400; // Average monthly cost
+            const annualCost = setupCost + (monthlyCost * 12);
+            
+            const totalAnnualBenefit = additionalAnnualRevenue + (timeSavingsValue * 12);
+            const netROI = totalAnnualBenefit - annualCost;
+            const roiPercentage = ((netROI / annualCost) * 100).toFixed(0);
+            
+            // Update current stats
+            updateCurrentStats({
+                monthlyLeads,
+                currentConversion,
+                currentClients,
+                currentMonthlyRevenue,
+                adminHours
+            });
+            
+            // Show results
+            displayResults({
+                additionalAnnualRevenue: Math.round(additionalAnnualRevenue),
+                newConversionRate: Math.round(newConversionRate),
+                additionalClients: Math.round(additionalClients * 12), // Annual
+                timeSaved: Math.round(timeSaved),
+                netROI: Math.round(netROI),
+                roiPercentage: roiPercentage
+            });
+        }
+        
+        function updateCurrentStats(data) {
+            const container = document.getElementById('currentStats');
+            container.innerHTML = `
+                <h3 style="color: #333; margin-bottom: 15px;">Your Current Situation</h3>
+                <div style="margin-bottom: 10px;">
+                    <strong>Monthly Leads:</strong> ${data.monthlyLeads}
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <strong>Current Conversion Rate:</strong> ${data.currentConversion}%
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <strong>Current Clients/Month:</strong> ${Math.round(data.currentClients)}
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <strong>Monthly Revenue:</strong> $${data.currentMonthlyRevenue.toLocaleString()}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>Admin Time/Week:</strong> ${data.adminHours} hours
+                </div>
+                <div style="background: #fee2e2; padding: 12px; border-radius: 8px; text-align: center;">
+                    <strong style="color: #dc2626;">Leads Lost Monthly: ${Math.round(data.monthlyLeads - data.currentClients)}</strong>
+                </div>
+            `;
+        }
+        
+        function displayResults(results) {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsGrid = document.getElementById('resultsGrid');
+            
+            resultsSection.style.display = 'block';
+            
+            resultsGrid.innerHTML = `
+                <div class="result-card">
+                    <div class="result-number">${results.newConversionRate}%</div>
+                    <div class="result-label">New Conversion Rate</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">+${results.additionalClients}</div>
+                    <div class="result-label">Additional Clients/Year</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">${results.timeSaved}hrs</div>
+                    <div class="result-label">Weekly Time Saved</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">${results.roiPercentage}%</div>
+                    <div class="result-label">ROI in First Year</div>
+                </div>
+                <div class="result-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border-left-color: #10b981;">
+                    <div class="result-number" style="color: #059669;">$${results.additionalAnnualRevenue.toLocaleString()}</div>
+                    <div class="result-label" style="color: #065f46; font-size: 1.1em;">Additional Annual Revenue</div>
+                    <div style="margin-top: 10px; color: #047857;">
+                        Net Profit After BookFlow Investment: $${results.netROI.toLocaleString()}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

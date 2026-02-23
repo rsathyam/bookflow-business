@@ -1,0 +1,7 @@
+requests>=2.28.0
+sqlite3
+smtplib
+logging
+datetime
+json
+random

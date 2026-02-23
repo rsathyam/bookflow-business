@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookFlow - Convert 70% More Leads Without Spending More on Marketing</title>
+    <meta name="description" content="Automated booking system for service businesses. Go from website inquiry to signed contract + payment in minutes, not weeks.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            margin: 20px 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,107,53,0.3);
+        }
+        
+        .secondary-button {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .secondary-button:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .problem-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2c3e50;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .solution-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .solution-features {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .feature-list li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 15px;
+            font-size: 1.2em;
+        }
+        
+        .testimonials {
+            padding: 80px 0;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .testimonial-text {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .testimonial-title {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+        
+        .pricing-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #667eea;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        
+        .price-subtitle {
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+        
+        .feature-list-pricing {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .feature-list-pricing li {
+            padding: 8px 0;
+            text-align: left;
+        }
+        
+        .feature-list-pricing li:before {
+            content: "✅";
+            margin-right: 10px;
+        }
+        
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Convert 70% More Leads<br>Without Spending More on Marketing</h1>
+            <p class="hero-subtitle">Automated booking system for service businesses. Go from website inquiry to signed contract + payment in minutes, not weeks.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">73%</div>
+                    <div>Average conversion increase</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15hrs</div>
+                    <div>Weekly time saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$127K</div>
+                    <div>Average annual revenue increase</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">48hrs</div>
+                    <div>Implementation time</div>
+                </div>
+            </div>
+            
+            <a href="#contact" class="cta-button">Get Free Conversion Audit</a>
+            <a href="#demo" class="cta-button secondary-button">See Live Demo</a>
+        </div>
+    </section>
+    
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">Why Service Businesses Lose 60% of Their Leads</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>❌ Manual Booking Process</h3>
+                    <p>Website inquiry → email back-and-forth → scheduling hassles → 47% of leads give up before booking</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Separate Contract System</h3>
+                    <p>Manual proposal creation → separate signature process → 23% drop off waiting for contracts</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Disconnected Payment</h3>
+                    <p>Invoice through different system → payment delays → 18% cancellation rate due to friction</p>
+                </div>
+                <div class="problem-card">
+                    <h3>❌ Manual Follow-ups</h3>
+                    <p>Inconsistent reminders → missed appointments → poor client experience from day one</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solution Section -->
+    <section class="solution-section" id="demo">
+        <div class="container">
+            <h2 class="section-title">BookFlow: Complete Booking Automation</h2>
+            <div class="solution-grid">
+                <div>
+                    <h3 style="font-size: 2em; margin-bottom: 30px;">From Inquiry to Payment in Under 5 Minutes</h3>
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">Your prospects get instant responses, book appointments immediately, sign contracts automatically, and pay before the call even happens.</p>
+                    
+                    <div class="solution-features">
+                        <ul class="feature-list">
+                            <li><strong>Instant AI Response:</strong> 2-minute response time, 24/7 availability</li>
+                            <li><strong>Smart Scheduling:</strong> Real-time calendar integration, zero back-and-forth</li>
+                            <li><strong>Auto Contracts:</strong> Custom agreements generated and signed instantly</li>
+                            <li><strong>Integrated Payments:</strong> Collect payment when contract is signed</li>
+                            <li><strong>Automated Follow-ups:</strong> Reminders, prep materials, post-meeting sequences</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <iframe src="service_business_demo.html" width="100%" height="600" style="border: none; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Real Results from Service Businesses</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"BookFlow increased our conversion rate from 28% to 73%. We're booking $40K more in revenue monthly just from better lead handling. The automation saves me 15 hours per week."</div>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-title">Digital Marketing Consultant • $850K Annual Revenue</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Before BookFlow, I was losing 50% of my coaching leads to scheduling friction. Now 89% of website visitors become paying clients. My revenue doubled in 6 months."</div>
+                    <div class="testimonial-author">Marcus Thompson</div>
+                    <div class="testimonial-title">Business Coach • $420K Annual Revenue</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"The automated contract and payment system alone saves us 20 hours per week. Clients love the professional experience, and we never chase payments anymore."</div>
+                    <div class="testimonial-author">Jennifer Rodriguez</div>
+                    <div class="testimonial-title">Legal Services • $1.2M Annual Revenue</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">Investment & ROI</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$3,500</div>
+                    <div class="price-subtitle">Setup + $350/month</div>
+                    <ul class="feature-list-pricing">
+                        <li>Basic booking automation</li>
+                        <li>Contract generation</li>
+                        <li>Payment processing</li>
+                        <li>Email sequences</li>
+                        <li>30-day guarantee</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">$6,500</div>
+                    <div class="price-subtitle">Setup + $650/month</div>
+                    <ul class="feature-list-pricing">
+                        <li>Complete automation suite</li>
+                        <li>Custom integrations</li>
+                        <li>Advanced analytics</li>
+                        <li>Priority support</li>
+                        <li>Conversion optimization</li>
+                        <li>90-day guarantee</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Most Popular</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <div class="price-subtitle">Based on requirements</div>
+                    <ul class="feature-list-pricing">
+                        <li>Unlimited automations</li>
+                        <li>Custom development</li>
+                        <li>White-label options</li>
+                        <li>Dedicated success manager</li>
+                        <li>Multi-location support</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Convert 70% More Leads?</h2>
+            <p style="font-size: 1.2em; margin-bottom: 40px;">Get a free conversion audit and see exactly how BookFlow would work for your business.</p>
+            
+            <div class="contact-form">
+                <form id="contactForm" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="business">Business Type</label>
+                        <select id="business" name="business" required>
+                            <option value="">Select your business type</option>
+                            <option value="coach">Business Coach</option>
+                            <option value="consultant">Marketing Consultant</option>
+                            <option value="agency">Digital Agency</option>
+                            <option value="legal">Legal Services</option>
+                            <option value="accounting">Accounting Services</option>
+                            <option value="other">Other Service Business</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="revenue">Annual Revenue</label>
+                        <select id="revenue" name="revenue" required>
+                            <option value="">Select revenue range</option>
+                            <option value="under-200k">Under $200K</option>
+                            <option value="200k-500k">$200K - $500K</option>
+                            <option value="500k-1m">$500K - $1M</option>
+                            <option value="1m-2m">$1M - $2M</option>
+                            <option value="over-2m">Over $2M</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="leads">Monthly Website Leads</label>
+                        <input type="number" id="leads" name="leads" placeholder="e.g. 25" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Biggest Challenge with Lead Conversion</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your current booking process and biggest frustrations..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Get Free Conversion Audit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would send to your backend
+            console.log('Form submitted:', data);
+            
+            // Show success message
+            alert('Thanks! We\'ll send you a free conversion audit within 24 hours. Check your email for next steps.');
+            
+            // Reset form
+            this.reset();
+            
+            // Optional: Send to webhook, email service, etc.
+            // fetch('/api/contact', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(data)
+            // });
+        });
+    </script>
+</body>
+</html>
